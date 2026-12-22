@@ -16,10 +16,10 @@ $('#b-extras').innerHTML=Core.EXTRAS.map(e=>`<label class="opt"><input type="che
 $('#b-many').innerHTML=Core.EXTRAS.filter(e=>e.per).map(e=>`<label hidden>How many ${e.many}?<select id="b-n-${e.id}">${[...Array(e.id==='windows'||e.id==='blinds'?40:6)].map((_,i)=>`<option>${i+1}</option>`).join('')}</select></label>`).join('');
 const val=n=>{const e=f.elements[n];return(e?.value??'').trim()},repeats=()=>Q.recurring.includes(val('category'));
 // the price, worked out live from the same rules the server uses
-const cash=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:2}),prices=()=>window.SITE?window.SITE.settings.pricing:Core.PRICING;
+const cash=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:2}),prices=()=>window.SITE?.settings.pricing;
 const extras=()=>Core.cleanExtras(val('category'),Object.fromEntries(Core.EXTRAS.map(e=>[e.id,$('#b-x-'+e.id).checked?+($('#b-n-'+e.id)?.value||1):0])));
 const pick=o=>({service:val('category'),beds:val('bedrooms'),baths:val('bathrooms'),size:val('size'),freq:repeats()?val('frequency'):'onetime',extras:extras(),...o});
-const price=()=>{const P=prices(),v=pick(),page=path()[at];$('#b-price').hidden=!P||page==='home';
+const price=()=>{const P=prices(),v=pick(),page=path()[at];$('#b-price').hidden=!P||page==='home';for(const k of['onetime','weekly','biweekly','monthly'])if(!P)$('#b-frequency-'+k).nextElementSibling.lastChild.textContent='';
  for(const e of Core.EXTRAS){const inc=(e.inc||[]).includes(v.service),b=$('#b-x-'+e.id),n=$('#b-n-'+e.id);b.disabled=inc;if(inc)b.checked=false;b.nextElementSibling.lastChild.textContent=inc?'Already included':P?`+${cash(P.extras[e.id])}${e.per?' per '+e.per:''}`:'';if(n)n.parentNode.hidden=!b.checked}
  if(!P)return;const q=Core.quote(P,v);for(const k of['onetime','weekly','biweekly','monthly'])$('#b-frequency-'+k).nextElementSibling.lastChild.textContent=cash(Core.quote(P,pick({freq:k})).total)+(k==='onetime'?'':` a visit, save ${P.off[k]}%`);
  $('#b-total').textContent=cash(q.total);$('#b-pt').innerHTML=`Your price${v.freq==='onetime'?'':' per visit'}<small>See what’s in it</small>`;
