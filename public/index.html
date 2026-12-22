@@ -209,8 +209,8 @@ dialog .check{display:flex;align-items:center;gap:12px}dialog .check input{width
 .links span{margin-left:auto;font-weight:600;font-size:16px}
 .phone{perspective:1100px;padding-top:170px;position:relative}
 .greg{position:absolute;top:0;left:0;right:0;height:300px}
-.phone video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#5d6b70;border:10px solid var(--green);border-radius:38px;transform:rotateY(-16deg) rotateX(5deg);box-shadow:26px 30px 0 var(--orange);transition:transform .5s}
-.phone:hover video,.phone video:focus{transform:none}
+.phone video,.phone iframe{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#5d6b70;border:10px solid var(--green);border-radius:38px;transform:rotateY(-16deg) rotateX(5deg);box-shadow:26px 30px 0 var(--orange);transition:transform .5s}
+.phone:hover video,.phone video:focus,.phone:hover iframe{transform:none}
 
 .areas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
 .town{height:min(560px,70vh)}
