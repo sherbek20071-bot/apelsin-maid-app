@@ -141,8 +141,8 @@ svg.pic{display:block}
 fieldset{border:0;padding:0;margin:0}legend{font:400 30px/1.1 "Bagel Fat One",Figtree,sans-serif;padding:0;margin-bottom:16px;outline:0}
 #f-book h3{margin:20px 0 10px}
 #f-book label:not(.opt):not(.check){display:grid;gap:6px;font-weight:700;margin-bottom:14px}
-#f-book input:not([type=radio]):not([type=checkbox]),#f-book textarea{font:600 18px/1.4 Figtree,sans-serif;color:var(--green);background:#fff;border:3px solid #fff;border-radius:16px;padding:14px 16px;width:100%;min-height:56px}
-#f-book input:focus,#f-book textarea:focus{border-color:var(--orange);outline:0}
+#f-book input:not([type=radio]):not([type=checkbox]),#f-book textarea,#f-book select{font:600 18px/1.4 Figtree,sans-serif;color:var(--green);background:#fff;border:3px solid #fff;border-radius:16px;padding:14px 16px;width:100%;min-height:56px}
+#f-book input:focus,#f-book textarea:focus,#f-book select:focus{border-color:var(--orange);outline:0}
 .opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.opts.small{grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}
 .opt{position:relative;cursor:pointer}.opt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 .opt span{display:grid;align-content:center;min-height:56px;padding:12px 16px;border-radius:16px;background:#fff;box-shadow:0 6px 0 #03381b26;transition:transform .15s,box-shadow .15s,background .15s}
@@ -362,7 +362,9 @@ footer small{font-size:15px;color:#cfe6d8}
    <fieldset hidden><legend tabindex="-1">How do we reach you?</legend>
     <div class="two"><label>First name<input id="b-first" name="first_name" autocomplete="given-name"></label><label>Last name (optional)<input id="b-last" name="last_name" autocomplete="family-name"></label>
     <label>Phone (fastest)<input id="b-phone" name="phone" type="tel" autocomplete="tel"></label><label>Email<input id="b-email" name="email" type="email" autocomplete="email"></label></div>
-    <label>Street address (optional)<input id="b-addr" name="address1" autocomplete="street-address"></label>
+    <label><span>Street address<span class="maybe"> (optional)</span></span><input id="b-addr" name="address1" autocomplete="address-line1" placeholder="123 Main St"></label>
+    <div class="two"><label>Apt or unit (optional)<input id="b-apt" name="apt" autocomplete="address-line2"></label><label>City<input id="b-city" name="city" autocomplete="address-level2"></label>
+    <label>State<select id="b-state" name="state" autocomplete="address-level1"><option value="OH">Ohio</option><option value="KY">Kentucky</option><option value="IN">Indiana</option></select></label><label>Zip code<input id="b-zip2" inputmode="numeric" autocomplete="postal-code" maxlength="5"></label></div>
     <label>Anything we should know? (optional)<textarea id="b-notes" name="notes" rows="2" placeholder="Pets, problem areas, a date you have in mind"></textarea></label>
     <label class="check"><input id="b-sms" name="sms_consent" type="checkbox"><span><b>Text me about this quote.</b> Occasional texts from Apelsin Maid about your request only, never marketing lists, and we never share your number. Message frequency varies. Message and data rates may apply. Reply STOP to stop, HELP for help. See our <a href="https://www.apelsinmaid.com/terms" target="_blank" rel="noopener">Terms</a> and <a href="https://www.apelsinmaid.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label><p class="msg" role="alert"></p></fieldset>
    <div class="row" style="margin-top:12px"><button class="btn" id="b-next" type="submit">Next</button><button class="btn deep" id="b-back" type="button" hidden>Back</button><a href="#top" style="padding:12px 4px;font-weight:700">Close</a></div>

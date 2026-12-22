@@ -5,7 +5,7 @@ const pub=cl('x'),adm=cl('admin'),mia=cl('team'),leo=cl('team');
 const today=Core.local().date;let day=Core.addDays(today,3);while([0,6].includes(Core.dow(day)))day=Core.addDays(day,1);
 ok((await adm('state')).code===401,'state locked');ok((await adm('setup',{code:'nope',pass:'longenough1'})).error,'bad code');ok((await adm('setup',{code:'orange',pass:'short'})).error,'short pw');ok((await adm('setup',{code:'orange',pass:'longenough1'})).ok,'setup');ok((await cl('admin')('setup',{code:'orange',pass:'longenough1'})).error,'setup once');
 ok((await cl('admin')('login',{pass:'wrong'})).error,'wrong pw');const a2=cl('admin');ok((await a2('login',{pass:'longenough1'})).ok,'login');
-const base={category:'deep',bedrooms:'3',bathrooms:'2',first_name:'Dana',last_name:'Kim',phone:'5135550100',zip:'45208',date:day,start:'13:00'};
+const base={category:'deep',bedrooms:'3',bathrooms:'2',first_name:'Dana',last_name:'Kim',phone:'5135550100',zip:'45208',address1:'1 Main St',apt:'2B',city:'Cincinnati',state:'oh',date:day,start:'13:00'};
 ok((await pub('book',base)).error.includes('policy'),'policy needed');const one=await pub('book',{...base,policy:true});ok(one.ok&&one.end==='18:00','book');ok((await pub('book',{...base,policy:true,start:'12:00'})).taken,'overlap refused');
 const race=await Promise.all([1,2,3].map(()=>cl('x')('book',{...base,category:'standard',policy:true,start:'08:00'})));ok(race.filter(r=>r.ok).length===1,'only one wins a race');
 const av=(await pub('avail',{service:'standard',beds:'2',from:day,count:1})).slots[day];ok(av.length&&!av.find(s=>s.start==='14:00')?.ok&&!av.find(s=>s.start==='09:00').ok,'taken shown');

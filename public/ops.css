@@ -44,3 +44,4 @@ main{padding:clamp(18px,3vw,40px);max-width:1320px;width:100%;margin:0 auto;min-
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 canvas{pointer-events:none}
 .demo+#root .side{top:58px;height:calc(100vh - 58px)}@media(max-width:1000px){.demo+#root .side{top:auto;height:auto}}
+.addr{display:grid;grid-template-columns:2fr 1fr;gap:14px}
