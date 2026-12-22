@@ -1,8 +1,107 @@
 {
   "outputDirectory": "public",
   "cleanUrls": true,
-  "rewrites": [{ "source": "/api/:path*", "destination": "/api/index" }],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index"
+    }
+  ],
   "headers": [
-    { "source": "/(admin|team)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "X-Frame-Options", "value": "DENY" }] }
+    {
+      "source": "/(admin|team)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/standard-cleaning",
+      "destination": "/#standard",
+      "permanent": false
+    },
+    {
+      "source": "/deep-cleaning",
+      "destination": "/#deep",
+      "permanent": false
+    },
+    {
+      "source": "/move-out-cleaning",
+      "destination": "/#moving",
+      "permanent": false
+    },
+    {
+      "source": "/construction-cleaning",
+      "destination": "/#construction",
+      "permanent": false
+    },
+    {
+      "source": "/airbnb-cleaning",
+      "destination": "/#airbnb",
+      "permanent": false
+    },
+    {
+      "source": "/book",
+      "destination": "/#book",
+      "permanent": false
+    },
+    {
+      "source": "/pricing",
+      "destination": "/#book",
+      "permanent": false
+    },
+    {
+      "source": "/reviews",
+      "destination": "/#reviews",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": false
+    },
+    {
+      "source": "/areas",
+      "destination": "/#about",
+      "permanent": false
+    },
+    {
+      "source": "/house-cleaning-:town",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/guides",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/guides/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/faq",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/compare",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/login",
+      "destination": "/admin",
+      "permanent": false
+    }
   ]
 }
