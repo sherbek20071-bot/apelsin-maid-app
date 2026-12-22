@@ -26,82 +26,82 @@
     {
       "source": "/standard-cleaning",
       "destination": "/#standard",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/deep-cleaning",
       "destination": "/#deep",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/move-out-cleaning",
       "destination": "/#moving",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/construction-cleaning",
       "destination": "/#construction",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/airbnb-cleaning",
       "destination": "/#airbnb",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/book",
       "destination": "/#book",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/pricing",
       "destination": "/#book",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/reviews",
       "destination": "/#reviews",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/about",
       "destination": "/#about",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/areas",
       "destination": "/#about",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/house-cleaning-:town",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/guides",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/guides/:path*",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/faq",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/compare",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/login",
       "destination": "/admin",
-      "permanent": false
+      "permanent": true
     }
   ]
 }
