@@ -17,6 +17,8 @@ ok((await pub('book',base)).error.includes('policy'),'policy needed');const one=
 {const P=Core.PRICING;for(const v of Core.DEFAULTS.services){const t=['onetime','monthly','biweekly','weekly'].map(f=>Core.quote(P,{service:v.id,beds:3,baths:2,freq:f}).total);ok(t[0]>t[1]&&t[1]>t[2]&&t[2]>t[3],v.id+' gets cheaper the more often')}}
 const race=await Promise.all([1,2,3].map(()=>cl('x')('book',{...base,category:'standard',policy:true,start:'08:00'})));ok(race.filter(r=>r.ok).length===1,'only one wins a race');
 const av=(await pub('avail',{service:'standard',beds:'2',from:day,count:1})).slots[day];ok(av.length&&!av.find(s=>s.start==='14:00')?.ok&&!av.find(s=>s.start==='09:00').ok,'taken shown');
+{const l=(await pub('avail',{service:'standard',beds:'2',from:Core.addDays(day,14),count:1})).slots[Core.addDays(day,14)];ok(l[0].start==='08:00'&&l.at(-1).start==='18:00'&&l.at(-1).end==='21:00','open 8 to 9');
+ const left=av.filter(s=>s.ok).map(s=>s.start).join();ok(left==='18:00','only free times left: '+left)}
 const far=(await pub('avail',{service:'standard',from:today,count:1})).slots[today];ok(far.every(s=>!s.ok),'24h notice');
 ok((await pub('review',{name:'Al',text:'Great job',stars:4})).ok,'review');ok((await pub('site')).reviews.length===4,'review waits');
 let st=await adm('state');const rv=st.reviews.find(r=>r.status==='new');await adm('saveReview',{...rv,status:'posted'});ok((await pub('site')).reviews.length===5,'review posted');
@@ -37,4 +39,5 @@ ok((await adm('saveJob',{...j,policy:true},{origin:'https://evil.com'})).code===
 const bad=cl('admin');let last;for(let i=0;i<10;i++)last=await bad('login',{pass:'x'});ok(/Too many/.test(last.error),'login limit');
 ok((await adm('password',{old:'longenough1',pass:'evenlonger22'})).ok&&(await a2('state')).code===401&&(await adm('state')).jobs,'password change signs others out');
 await adm('logout');ok((await adm('state')).code===401,'logout');
+{const old=async keep=>db.query("update docs set data=(data-'hours2')||$1::jsonb where coll='settings'",[JSON.stringify({close:'18:00',...(keep?{hours2:true}:{})})]);await old(false);ok((await pub('site')).settings.close==='21:00','old hours move to 9 PM');await old(true);ok((await pub('site')).settings.close==='18:00','hours Bek picks later stick')}
 console.log(n+' checks passed');server.close();await db.close();process.exit(0)})().catch(e=>{console.error('FAILED:',e.message,e.stack.split('\n')[1]);process.exit(1)});

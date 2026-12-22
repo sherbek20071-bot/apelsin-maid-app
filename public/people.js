@@ -29,6 +29,7 @@ const big=b=>{const d=el('div'),n=b.dataset.n;for(let i=0;i<11;i++){const s=el('
 // what's set in the admin replaces what the page came with
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),shown={};
 API('site').then(d=>{if(d.error||!d.settings)return;const A=window.APELSIN,s=d.settings;window.SITE=d;dispatchEvent(new Event('site-ready'));
+ {const n=[...s.days].map(d=>(d+6)%7).sort((a,b)=>a-b),N=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],run=n.length>2&&n.at(-1)-n[0]===n.length-1;$('#open-hours').textContent=`${n.length===7?'Every day':run?`${N[n[0]]} to ${N[n.at(-1)]}`:n.map(x=>N[x]).join(', ')}, ${Core.nice(s.open)} to ${Core.nice(s.close)}.`}
  if(!same(A.team,d.team)||!same(A.jobs,d.jobs)){A.team=d.team;A.jobs=d.jobs;draw()}
  const B=[...document.querySelectorAll('.big')];[s.homes,s.years,'$'+s.referral].forEach((v,i)=>{if(B[i]&&v&&B[i].dataset.n!==v){B[i].dataset.n=v;big(B[i])}});$('.brag').textContent=`${s.homes} homes cleaned. ${s.years} years in business.`;
  if(s.phone)document.querySelectorAll('a[href^="tel:"]').forEach(a=>{const t=s.phone.replace(/\D/g,'');a.href='tel:+'+(t.length===10?'1':'')+t;if(/\d{3}/.test(a.textContent)&&!a.children.length)a.textContent=s.phone});
