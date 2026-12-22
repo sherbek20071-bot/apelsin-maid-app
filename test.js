@@ -18,7 +18,11 @@ ok((await pub('book',base)).error.includes('policy'),'policy needed');const one=
 const race=await Promise.all([1,2,3].map(()=>cl('x')('book',{...base,category:'standard',policy:true,start:'08:00'})));ok(race.filter(r=>r.ok).length===1,'only one wins a race');
 const av=(await pub('avail',{service:'standard',beds:'2',from:day,count:1})).slots[day];ok(av.length&&!av.find(s=>s.start==='14:00')?.ok&&!av.find(s=>s.start==='09:00').ok,'taken shown');
 {const l=(await pub('avail',{service:'standard',beds:'2',from:Core.addDays(day,14),count:1})).slots[Core.addDays(day,14)];ok(l[0].start==='08:00'&&l.at(-1).start==='18:00'&&l.at(-1).end==='21:00','open 8 to 9');
- const left=av.filter(s=>s.ok).map(s=>s.start).join();ok(left==='18:00','only free times left: '+left)}
+ const left=av.filter(s=>s.ok).map(s=>s.start).join();ok(left==='','no room left with the drive time: '+left);
+ const d2=Core.addDays(day,14),mk2=(start,end,o={})=>adm('saveJob',{name:'Gap',service:'standard',date:d2,start,end,status:'booked',policy:true,...o}),free=async()=>(await pub('avail',{service:'standard',beds:'2',from:d2,count:1})).slots[d2].filter(s=>s.ok).map(s=>s.start);
+ const g=await mk2('09:00','14:00');ok(g.ok&&(await free()).join()==='15:00,16:00,17:00,18:00','30 minute gap after a job');
+ const w=await mk2('14:00','17:00');ok(w.conflicts?.length===1&&!w.conflicts[0].hard&&w.conflicts[0].text.includes('Only 0 minutes'),'admin gets a heads up');ok((await mk2('14:30','17:00',{status:'new'})).ok,'30 minutes is enough');
+ const s0=(await adm('state')).settings;for(const x of (await adm('state')).jobs.filter(x=>x.name==='Gap'&&x.start==='14:30'))await adm('delJob',{id:x.id});await adm('saveSettings',{...s0,gap:0});ok((await free())[0]==='14:00','gap can be switched off');await adm('saveSettings',s0);await adm('delJob',{id:g.id})}
 const far=(await pub('avail',{service:'standard',from:today,count:1})).slots[today];ok(far.every(s=>!s.ok),'24h notice');
 ok((await pub('review',{name:'Al',text:'Great job',stars:4})).ok,'review');ok((await pub('site')).reviews.length===4,'review waits');
 let st=await adm('state');const rv=st.reviews.find(r=>r.status==='new');await adm('saveReview',{...rv,status:'posted'});ok((await pub('site')).reviews.length===5,'review posted');
