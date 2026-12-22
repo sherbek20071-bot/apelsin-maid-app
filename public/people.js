@@ -28,7 +28,7 @@ draw();
 const big=b=>{const d=el('div'),n=b.dataset.n;for(let i=0;i<11;i++){const s=el('span','',n);s.style.transform=`translateZ(${(i-10)*2.2}px)`;if(i<10)s.setAttribute('aria-hidden','true');d.append(s)}b.replaceChildren(d)};document.querySelectorAll('.big').forEach(big);
 // what's set in the admin replaces what the page came with
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),shown={};
-API('site').then(d=>{if(d.error||!d.settings)return;const A=window.APELSIN,s=d.settings;window.SITE=d;
+API('site').then(d=>{if(d.error||!d.settings)return;const A=window.APELSIN,s=d.settings;window.SITE=d;dispatchEvent(new Event('site-ready'));
  if(!same(A.team,d.team)||!same(A.jobs,d.jobs)){A.team=d.team;A.jobs=d.jobs;draw()}
  const B=[...document.querySelectorAll('.big')];[s.homes,s.years,'$'+s.referral].forEach((v,i)=>{if(B[i]&&v&&B[i].dataset.n!==v){B[i].dataset.n=v;big(B[i])}});$('.brag').textContent=`${s.homes} homes cleaned. ${s.years} years in business.`;
  if(s.phone)document.querySelectorAll('a[href^="tel:"]').forEach(a=>{const t=s.phone.replace(/\D/g,'');a.href='tel:+'+(t.length===10?'1':'')+t;if(/\d{3}/.test(a.textContent)&&!a.children.length)a.textContent=s.phone});

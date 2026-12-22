@@ -160,6 +160,8 @@ fieldset{border:0;padding:0;margin:0}legend{font:400 30px/1.1 "Bagel Fat One",Fi
 .days .opt{flex:0 0 84px;scroll-snap-align:start}.days .opt span{text-align:center;padding:10px 4px;line-height:1.25}.days b{font-size:22px}
 .times{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))!important;margin:4px 0 16px}
 .opt input:disabled{cursor:not-allowed}.opt input:disabled+span{background:#03381b14;box-shadow:none;color:#03381bb0}.times input:disabled+span b{text-decoration:line-through}
+.extras span{height:100%}.extras small{font-weight:700}#f-book select{appearance:none;-webkit-appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2303381b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px}
+#b-price summary{padding:0!important}#b-price summary::after,#b-price summary::before{display:none!important}#b-price{margin-top:20px;background:var(--green);color:#fff;border-radius:16px;padding:14px 20px}#b-price summary{display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;font-weight:700;list-style:none}#b-price summary::-webkit-details-marker{display:none}#b-price small{display:block;font-weight:500;color:var(--mint)}#b-total{font:400 38px/1 "Bagel Fat One",Figtree;color:var(--amber)}#b-lines div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid #ffffff2b}#b-lines{padding-top:12px}
 .held{background:var(--amber);color:var(--green);border-radius:16px;padding:16px 20px;font-weight:800;font-size:22px!important}
 .pol{padding:28px;display:grid;gap:20px}.pol li{font-size:18px;font-weight:600;padding:13px 0;border-top:2px solid #03381b1f}
 .rate>div{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}.rate label{display:block;position:relative;width:48px;height:48px}.rate input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;padding:0;margin:0;cursor:pointer}.rate svg{width:100%;fill:#03381b26;transition:transform .15s}.rate label:has(input:checked) svg,.rate label:has(input:checked)~label svg{fill:var(--orange);transform:scale(1.08) rotate(-6deg)}.rate input:focus-visible+svg{outline:3px solid var(--green);border-radius:8px}
@@ -272,7 +274,7 @@ footer small{font-size:15px;color:#cfe6d8}
 <div class="stage" id="stage">
   <section class="hero"><div class="in">
   <h1>A cleaner you can actually get hold of.</h1>
-  <p>House cleaning in Cincinnati and the suburbs. Tell us about your place and Bek comes back with a price, usually within a couple of hours.</p>
+  <p>House cleaning in Cincinnati and the suburbs. Tell us about your place, see your price on the spot, and pick a time.</p>
   <p class="brag">1,000+ homes cleaned. 2+ years in business.</p>
   <div class="row"><a class="btn deep" href="#book">Get a free quote</a><a class="tel" href="tel:+15136439777">(513) 643-9777</a></div>
   <div id="wipe"><span role="status">Dusty, right? Wipe it clean.</span><button class="btn" type="button">Do it for me</button></div>
@@ -314,7 +316,7 @@ footer small{font-size:15px;color:#cfe6d8}
  <div class="slot ollie" data-o="ollie"></div>
  <div><h2>Apelsin means orange</h2>
  <p>It’s the word for orange back home. The name stuck, and the promise underneath it, no mess and no stress, became the whole business plan.</p>
- <p>We looked at how cleaning gets sold in Cincinnati and mostly saw the same thing: a form, a callback, a quote that depends on who picks up. So we run it the other way round. Bek reads your request and quotes your home himself.</p>
+ <p>We looked at how cleaning gets sold in Cincinnati and mostly saw the same thing: a form, a callback, a quote that depends on who picks up. So we run it the other way round. You see your price while you book, and Bek reads every request himself.</p>
  <p>We’re locally run, not a franchise. Call and you get someone who can actually fix your problem. That’s how we got past 1,000 homes in 2+ years.</p></div>
 </div></section>
 
@@ -342,7 +344,7 @@ footer small{font-size:15px;color:#cfe6d8}
  <p>We’re based in Cincinnati and cover Hamilton County plus the close-in suburbs across Butler, Warren and Clermont counties. Not on the list? Call anyway. If the drive’s reasonable, we usually make it work.</p></div><div class="slot town" data-o="town"></div></div>
  <div class="faq" id="faq"><h2>Questions people actually ask</h2><div>
   <details open><summary>Do I need to be home during the clean?</summary><p>No. When we book the visit you tell us how we get in: someone’s home, a hidden key, or a door code. Most of our recurring clients aren’t home. We lock up when we leave.</p></details>
-  <details><summary>Is the quote the real price?</summary><p>Yes. Bek quotes your home himself from the details you send, and that’s the price. If the home’s condition is far beyond what was quoted, we talk to you first. Never a surprise charge.</p></details>
+  <details><summary>Is the quote the real price?</summary><p>Yes. The price comes from what you tell us about your home, and Bek checks it himself. If something doesn’t match, like a much bigger home or months of buildup, we talk to you first. Never a surprise charge.</p></details>
   <details><summary>When is my card charged?</summary><p>After the appointment is completed, never before. Tips are welcome but never expected, and 100% of any tip goes to your cleaner.</p></details>
   <details><summary>My first clean: standard or deep?</summary><p>If your home’s had professional cleaning in the last couple of months, standard is fine. If it’s been a while, or never, book the deep clean first. It resets the home, and standard visits keep it there.</p></details>
   <details><summary>What if I need to reschedule?</summary><p>Log in and move the booking yourself, or text us. No fee with reasonable notice.</p></details>
@@ -354,24 +356,29 @@ footer small{font-size:15px;color:#cfe6d8}
    <h1 style="margin-bottom:22px">Tell us about your place</h1>
    <fieldset><legend tabindex="-1">Your home</legend>
     <label>Zip code<input id="b-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="45208"></label><p id="b-area" role="status"></p>
-    <h3>Bedrooms</h3><div class="opts small" id="b-beds"></div><h3>Bathrooms</h3><div class="opts small" id="b-baths"></div><p class="msg" role="alert"></p></fieldset>
+    <h3>Bedrooms</h3><div class="opts small" id="b-beds"></div><h3>Bathrooms</h3><div class="opts small" id="b-baths"></div>
+    <label style="margin-top:22px">Home size<select id="b-size" name="size"></select></label><p class="msg" role="alert"></p></fieldset>
    <fieldset hidden><legend tabindex="-1">What kind of clean?</legend><div class="opts" id="b-type"></div><p class="msg" role="alert"></p></fieldset>
    <fieldset hidden><legend tabindex="-1">How often?</legend><div class="opts" id="b-freq"></div><p style="margin-top:16px">No contracts. Skip a visit or stop whenever you want.</p><p class="msg" role="alert"></p></fieldset>
+   <fieldset hidden><legend tabindex="-1">Want us to do more?</legend><p style="margin-bottom:14px">Tap anything you’d like to add, or just hit Next.</p><div class="opts extras" id="b-extras"></div><div id="b-many" class="two" style="margin-top:18px"></div><p class="msg" role="alert"></p></fieldset>
    <fieldset hidden><legend tabindex="-1">When works for you?</legend><div id="b-days" class="days"></div><div id="b-times" class="opts times"></div>
-    <label class="opt unsure"><input type="radio" id="b-day-none" name="day" value=""><span><b>I’m not sure yet</b><small>Just get my price first</small></span></label><p class="msg" role="alert"></p></fieldset>
+    <label class="opt unsure"><input type="radio" id="b-day-none" name="day" value=""><span><b>I’m not sure yet</b><small>We’ll pick a time together</small></span></label><p class="msg" role="alert"></p></fieldset>
+   <fieldset hidden><legend tabindex="-1">Will anyone be home?</legend><div class="opts" id="b-access"></div>
+    <label id="b-entry-l" style="margin-top:18px" hidden>Where’s the key, or what’s the code? (optional)<input id="b-entry" name="entry" autocomplete="off" placeholder="Only your cleaner and Bek see this"></label>
+    <label style="margin-top:18px">Notes for us (optional)<textarea id="b-notes" name="notes" rows="3" placeholder="Pets, alarm, problem areas, where to park"></textarea></label><p class="msg" role="alert"></p></fieldset>
    <fieldset hidden><legend tabindex="-1">How do we reach you?</legend>
     <div class="two"><label>First name<input id="b-first" name="first_name" autocomplete="given-name"></label><label>Last name (optional)<input id="b-last" name="last_name" autocomplete="family-name"></label>
     <label>Phone (fastest)<input id="b-phone" name="phone" type="tel" autocomplete="tel"></label><label>Email<input id="b-email" name="email" type="email" autocomplete="email"></label></div>
     <label><span>Street address<span class="maybe"> (optional)</span></span><input id="b-addr" name="address1" autocomplete="address-line1" placeholder="123 Main St"></label>
     <div class="two"><label>Apt or unit (optional)<input id="b-apt" name="apt" autocomplete="address-line2"></label><label>City<input id="b-city" name="city" autocomplete="address-level2"></label>
     <label>State<select id="b-state" name="state" autocomplete="address-level1"><option value="OH">Ohio</option><option value="KY">Kentucky</option><option value="IN">Indiana</option></select></label><label>Zip code<input id="b-zip2" inputmode="numeric" autocomplete="postal-code" maxlength="5"></label></div>
-    <label>Anything we should know? (optional)<textarea id="b-notes" name="notes" rows="2" placeholder="Pets, problem areas, a date you have in mind"></textarea></label>
     <label class="check"><input id="b-sms" name="sms_consent" type="checkbox"><span><b>Text me about this quote.</b> Occasional texts from Apelsin Maid about your request only, never marketing lists, and we never share your number. Message frequency varies. Message and data rates may apply. Reply STOP to stop, HELP for help. See our <a href="https://www.apelsinmaid.com/terms" target="_blank" rel="noopener">Terms</a> and <a href="https://www.apelsinmaid.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label><p class="msg" role="alert"></p></fieldset>
+   <details id="b-price" hidden><summary><span id="b-pt">Your price</span><b id="b-total" role="status"></b></summary><div id="b-lines"></div></details>
    <div class="row" style="margin-top:12px"><button class="btn" id="b-next" type="submit">Next</button><button class="btn deep" id="b-back" type="button" hidden>Back</button><a href="#top" style="padding:12px 4px;font-weight:700">Close</a></div>
   </form>
   <div id="b-done" hidden><p id="b-demo">This is the preview, so nothing was sent. On the real site this goes straight to your admin.</p>
    <h2 tabindex="-1">It’s alive, <span id="b-who"></span>!</h2>
-   <p id="b-time" class="held" hidden></p><p>Your house is this close to feeling like home again. Bek is looking at your details and will come back with a price, usually within a couple of hours. You’ll hear back on <b id="b-reach"></b>.</p>
+   <p id="b-time" class="held" hidden></p><p>Your house is this close to feeling like home again. <span id="b-said"></span> You’ll hear back on <b id="b-reach"></b>.</p>
    <p>In a hurry? Call or text <a class="tel" href="tel:+15136439777">(513) 643-9777</a></p>
    <div class="row"><button class="btn" id="b-again" type="button">More fireworks</button><a href="#top" style="padding:12px 4px;font-weight:700">Back to the site</a></div></div>
  </div>
@@ -419,6 +426,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 }
 }
 </script>
+<script src="core.js"></script>
 <script src="net.js"></script>
 <script src="content.js"></script>
 <script src="people.js"></script>

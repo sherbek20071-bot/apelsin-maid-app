@@ -7,6 +7,13 @@ ok((await adm('state')).code===401,'state locked');ok((await adm('setup',{code:'
 ok((await cl('admin')('login',{pass:'wrong'})).error,'wrong pw');const a2=cl('admin');ok((await a2('login',{pass:'longenough1'})).ok,'login');
 const base={category:'deep',bedrooms:'3',bathrooms:'2',first_name:'Dana',last_name:'Kim',phone:'5135550100',zip:'45208',address1:'1 Main St',apt:'2B',city:'Cincinnati',state:'oh',date:day,start:'13:00'};
 ok((await pub('book',base)).error.includes('policy'),'policy needed');const one=await pub('book',{...base,policy:true});ok(one.ok&&one.end==='18:00','book');ok((await pub('book',{...base,policy:true,start:'12:00'})).taken,'overlap refused');
+{const q=await cl('x')('book',{...base,category:'standard',date:'',start:'',policy:true,frequency:'biweekly',size:'1',extras:{oven:1,windows:4,bogus:9},access:'key',entry:'Under the mat',price:1});ok(q.price===Math.round((260+35+32)*.85),'server sets the price: '+q.price);
+ const j=(await adm('state')).jobs.find(x=>x.entry);ok(j.price===q.price&&j.access==='key'&&j.checklist.some(x=>x.t==='Inside the oven')&&!j.extras.bogus,'extras saved');
+ const d=await cl('x')('book',{...base,date:'',start:'',policy:true,frequency:'weekly',extras:{baseboards:1}});ok(d.price===340,'included extras are free, no repeat discount on deep');
+ const e=await cl('x')('book',{...base,category:'standard',date:'',start:'',policy:true,frequency:'constructor',size:'length',access:'toString'});ok(e.price===235,'junk choices ignored');
+ const s0=(await adm('state')).settings,set={...s0,showPrices:false,pricing:{...s0.pricing,bath:'30',extras:{...s0.pricing.extras,oven:'-5'}}};ok((await adm('saveSettings',set)).ok,'save prices');const s1=(await adm('state')).settings;ok(s1.pricing.bath===30&&s1.pricing.extras.oven===35&&(await pub('site')).settings.pricing===null,'prices change, hidden when off');await adm('saveSettings',s0);
+ for(const x of (await adm('state')).jobs.filter(x=>!x.date))await adm('delJob',{id:x.id});
+ const h=(await pub('avail',{service:'standard',beds:'2',extras:{oven:1,fridge:1},from:Core.addDays(day,7),count:1})).slots;ok(Object.values(h)[0].find(x=>x.start==='08:00')?.end==='12:00','extras take longer')}
 const race=await Promise.all([1,2,3].map(()=>cl('x')('book',{...base,category:'standard',policy:true,start:'08:00'})));ok(race.filter(r=>r.ok).length===1,'only one wins a race');
 const av=(await pub('avail',{service:'standard',beds:'2',from:day,count:1})).slots[day];ok(av.length&&!av.find(s=>s.start==='14:00')?.ok&&!av.find(s=>s.start==='09:00').ok,'taken shown');
 const far=(await pub('avail',{service:'standard',from:today,count:1})).slots[today];ok(far.every(s=>!s.ok),'24h notice');
