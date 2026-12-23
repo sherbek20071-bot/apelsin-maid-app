@@ -1,5 +1,5 @@
 const assert=require('assert'),Core=require('./lib/core');
-(async()=>{const{server,db,port}=await require('./dev')(0);let n=0;const ok=(c,m)=>{assert(c,m);n++};
+const sent=[];(async()=>{const{server,db,port}=await require('./dev')(0,{box:'owner@example.com',send:async m=>{if(m.to==='fail@example.com')throw Error('down');sent.push(m)}});let n=0;const ok=(c,m)=>{assert(c,m);n++};
 const cl=area=>{let ck='';return async(r,b={},h={})=>{const q=await fetch(`http://localhost:${port}/api/${r}?as=${area}`,{method:'POST',headers:{'content-type':'application/json',cookie:ck,'user-agent':'Mozilla',...h},body:JSON.stringify(b)});const s=q.headers.get('set-cookie');if(s)ck=s.split(';')[0];return{code:q.status,...await q.json()}}};
 const pub=cl('x'),adm=cl('admin'),mia=cl('team'),leo=cl('team');
 const today=Core.local().date;let day=Core.addDays(today,3);while([0,6].includes(Core.dow(day)))day=Core.addDays(day,1);
@@ -50,6 +50,17 @@ ok((await adm('password',{old:'longenough1',pass:'evenlonger22'})).ok&&(await a2
  ok(Core.clip('https://www.instagram.com/apelsinmaid/reel/DAbc_12-x/?igsh=1').src==='https://www.instagram.com/reel/DAbc_12-x/embed/'&&!Core.clip('https://www.instagram.com/share/reel/abcdef')&&!Core.clip('javascript:alert(1)'),'instagram link');
  await adm('saveVideo',{mode:'original'});ok((await pub('site')).settings.video===null,'back to the oven video');ok((await db.query("select id from docs where coll='files'")).rows.length===2,'nothing left behind');
  ok((await pub('videoPart',{i:0})).code===401,'uploads need a login');const S=(await adm('state')).settings;ok((await adm('savePricing',{pricing:{...S.pricing,bath:'31'}})).ok&&(await adm('state')).settings.pricing.bath===31,'pricing page saves');const{pricing,sitePrices,...rest}=S;await adm('saveSettings',{...rest,bath:1});ok((await adm('state')).settings.pricing.bath===31,'settings page leaves prices alone')}
+{const d3=Core.addDays(day,21),book=(o={})=>cl('x')('book',{...base,date:d3,start:'09:00',policy:true,email:'dana@example.com',entry:'code 4321',...o},{'x-real-ip':'9.9.9.'+Math.random()}),find=async id=>(await adm('state')).jobs.find(x=>id?x.id===id:x.date===d3);sent.length=0;
+ const b=await book();ok(b.ok&&b.mail===undefined&&sent.length===2,'customer and owner both hear about a booking');
+ const mine=sent.find(m=>m.kind==='alert'),hers=sent.find(m=>m.kind==='received');ok(mine.to==='owner@example.com'&&mine.replyTo==='dana@example.com'&&!mine.text.includes('4321'),'alert goes to the owner without the door code');
+ ok(hers.to==='dana@example.com'&&hers.text.includes('Deep clean')&&hers.text.includes('9 AM')&&!hers.text.includes('$'),'customer copy has no price yet');
+ let k=await find();ok(k.mails.length===2&&k.mails.every(m=>m.ok),'emails logged');sent.length=0;
+ const r=await adm('saveJob',{...k,status:'booked',price:250,force:true});ok(r.emailed===true&&sent.length===1&&sent[0].text.includes('$250')&&sent[0].text.includes('1 Main St'),'confirmation on Booked');
+ k=await find();await adm('saveJob',{...k,office:'note',force:true});ok(sent.length===1,'other edits stay quiet');await adm('saveJob',{...k,start:'10:00',end:'15:00',force:true});ok(sent.length===2&&/changed/.test(sent[1].subject)&&sent[1].text.includes('10 AM'),'moving it tells the customer');
+ await adm('saveJob',{...await find(),status:'cancelled'});await adm('saveJob',{...k,id:undefined,date:Core.addDays(today,-2),policy:true,force:true});ok(sent.length===2,'no email for old or cancelled jobs');
+ const f=await book({email:'fail@example.com'});ok(f.ok&&(await adm('state')).jobs.some(x=>x.email==='fail@example.com'&&x.mails.some(m=>!m.ok)),'a failed email never loses the booking');
+ sent.length=0;await book({date:'',start:'',first_name:'<b>http://x.co',email:'odd@example.com'});ok(sent.find(m=>m.kind==='received').text.startsWith('Hi there')&&!sent.find(m=>m.kind==='alert').html.includes('<b>http'),'form text cannot sneak into emails');
+ sent.length=0;for(let i=0;i<4;i++)await book({date:'',start:'',email:'many@example.com'});ok(sent.filter(m=>m.kind==='received').length===3&&sent.filter(m=>m.kind==='alert').length===4,'three a day per address')}
 await adm('logout');ok((await adm('state')).code===401,'logout');
 {const old=async keep=>db.query("update docs set data=(data-'hours2')||$1::jsonb where coll='settings'",[JSON.stringify({close:'18:00',...(keep?{hours2:true}:{})})]);await old(false);ok((await pub('site')).settings.close==='21:00','old hours move to 9 PM');await old(true);ok((await pub('site')).settings.close==='18:00','hours Bek picks later stick')}
 console.log(n+' checks passed');server.close();await db.close();process.exit(0)})().catch(e=>{console.error('FAILED:',e.message,e.stack.split('\n')[1]);process.exit(1)});
