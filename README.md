@@ -15,3 +15,8 @@ Website, admin (`/admin`) and cleaner app (`/team`) sharing one Postgres databas
 Emails go out through Resend and texts through Twilio (`lib/notify.js`). Vercel starts `/api/daily` once a day for reminders and follow-ups. Settings in Vercel: `RESEND_API_KEY`, `CRON_SECRET`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`.
 
 Not included: charging cards.
+
+## Cleaners, assistants and scorecards
+
+- **Cleaners** shows each cleaner's scorecard by month: `Core.perf` works it out from customer reviews, clock-ins and to-do lists. Notes sent from there appear in the cleaner app.
+- **Team** holds virtual assistants. They sign in at `/admin` with their own login (role `va`). The server only lets them read a trimmed `state` and use `saveJob` and `finishJob`.

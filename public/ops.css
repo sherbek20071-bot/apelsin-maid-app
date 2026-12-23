@@ -56,3 +56,10 @@ table.grid-prices{min-width:620px;margin-top:14px}.grid-prices td{font-weight:80
 .savebar{position:sticky;bottom:0;background:var(--pale);padding:14px 0;display:grid;gap:8px;z-index:2}@media(max-width:1000px){.savebar{bottom:calc(66px + env(safe-area-inset-bottom))}}
 .vidwrap{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start}.vid video,.vid iframe{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border:0;border-radius:18px;background:#5d6b70}@media(max-width:900px){.vidwrap{grid-template-columns:minmax(0,1fr)}.vid{max-width:260px;margin:0 auto}}
 .fin{margin:0 0 14px 4px}.fin .ic{width:20px;height:20px;stroke-width:3}.confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.score5{display:flex;align-items:center;gap:14px;margin:16px 0 12px}.score5>b{font:400 46px/1 "Bagel Fat One",Figtree}.score5>div{display:grid}
+.chip.lv-great{background:var(--leaf);color:#fff}.chip.lv-good{background:var(--mint)}.chip.lv-help{background:#ffe3c4}
+.pick2{min-height:48px;border:2px solid #03381b2e;border-radius:12px;padding:8px 14px;background:#fff;font-weight:700}
+.nums4{display:grid;grid-template-columns:repeat(4,1fr);background:var(--green);color:#fff;border-radius:18px;padding:18px 8px;text-align:center}.nums4 b{display:block;font:400 28px/1.2 "Bagel Fat One",Figtree}.nums4 span{font-size:15px;font-weight:600}
+.say2{border-radius:16px;padding:16px 18px;background:var(--mint)}.say2.down{background:#ffe3c4}.say2 ul{margin:8px 0 0;padding:0}.say2 li{margin:6px 0;font-weight:600}
+.can{margin:12px 0 0;padding:0;list-style:none}.can li{padding:10px 0 10px 30px;position:relative;font-weight:600}.can li:before{content:"✓";position:absolute;left:2px;color:var(--leaf);font-weight:800}.can.no li:before{content:"✕";color:#a34000}
+.note1 .say p{font-size:18px;white-space:pre-line;max-width:560px;max-height:38vh;overflow:auto}@media(max-width:640px){.nums4{grid-template-columns:1fr 1fr;gap:16px 0}}
