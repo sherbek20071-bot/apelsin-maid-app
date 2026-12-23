@@ -20,3 +20,4 @@ Not included: charging cards.
 
 - **Cleaners** shows each cleaner's scorecard by month: `Core.perf` works it out from customer reviews, clock-ins and to-do lists. Notes sent from there appear in the cleaner app.
 - **Team** holds virtual assistants. They sign in at `/admin` with their own login (role `va`). The server only lets them read a trimmed `state` and use `saveJob` and `finishJob`.
+- Cleaners tap **I'm on my way**, then **I've arrived** (clocks in), then clock out. `notify.moved` emails the alert address at each step, and the times are kept on the job in `crew`.
