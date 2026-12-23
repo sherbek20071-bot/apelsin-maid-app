@@ -21,3 +21,5 @@ Not included: charging cards.
 - **Cleaners** shows each cleaner's scorecard by month: `Core.perf` works it out from customer reviews, clock-ins and to-do lists. Notes sent from there appear in the cleaner app.
 - **Team** holds virtual assistants. They sign in at `/admin` with their own login (role `va`). The server only lets them read a trimmed `state` and use `saveJob` and `finishJob`.
 - Cleaners tap **I'm on my way**, then **I've arrived** (clocks in), then clock out. `notify.moved` emails the alert address at each step, and the times are kept on the job in `crew`.
+- **How long a clean takes** comes from `Core.work` and `Core.hoursFor` (beds, baths, size, type, add-ons, crew). The numbers are under Settings. The cleaner app counts down from the job's booked length.
+- `/api/check` emails the owner once when nobody has clocked in 15 minutes after the start, or when a cleaner goes over time. `.github/workflows/check.yml` calls it about every 15 minutes during the day, and so does opening the admin or the cleaner app.

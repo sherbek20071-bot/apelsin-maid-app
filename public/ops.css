@@ -65,3 +65,5 @@ table.grid-prices{min-width:620px;margin-top:14px}.grid-prices td{font-weight:80
 .note1 .say p{font-size:18px;white-space:pre-line;max-width:560px;max-height:38vh;overflow:auto}@media(max-width:640px){.nums4{grid-template-columns:1fr 1fr;gap:16px 0}}
 .chip.way{background:var(--amber)}.chip.late{background:var(--red);color:#fff}
 .datep{position:relative;display:grid}.datep input{width:100%;min-width:0;cursor:pointer}.datep.none input::-webkit-datetime-edit,.datep.none input::-webkit-date-and-time-value{color:transparent;opacity:0}.datep.none:before{content:"Pick a day";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-weight:700;color:#456b55;pointer-events:none;z-index:1}
+.fine.takes.warn{background:#ffe3c4}.takes .btn{margin-top:10px}.warn.stop{background:var(--red);color:#fff;border-color:#03381b}.warn .t,.fine .t{font-size:20px}
+.warn.stop .btn{background:#fff;color:var(--green)}

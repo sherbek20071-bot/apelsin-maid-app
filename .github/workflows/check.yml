@@ -1,0 +1,14 @@
+# Asks the site to look at today's jobs, so the owner hears about a late cleaner even when nobody has the app open.
+name: Check today's jobs
+on:
+  schedule:
+    - cron: '7,22,37,52 12-23 * * *'
+    - cron: '7,22,37,52 0-2 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --retry 2 --max-time 30 https://www.apelsinmaid.com/api/check

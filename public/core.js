@@ -16,8 +16,8 @@ const SERVICES=[
  {id:'airbnb',name:'Airbnb turnover',hours:4,list:['Strip and change linens','Make beds to match the listing','Bathrooms cleaned, fresh towels out','Restock amenities','Fridge cleared, dishes put away','Vacuum and mop','Final photo check']}];
 // Prices. inc = kinds of clean that already cover it. Bek changes the numbers in Settings; these are where they start.
 const EXTRAS=[
- {id:'oven',name:'Inside the oven',price:35,mins:30,inc:['moveout']},
- {id:'fridge',name:'Inside the fridge',price:35,mins:30,inc:['moveout']},
+ {id:'oven',name:'Inside the oven',price:35,mins:45,inc:['moveout']},
+ {id:'fridge',name:'Inside the fridge',price:35,mins:45,inc:['moveout']},
  {id:'cabinets',name:'Inside kitchen cabinets',price:40,mins:35,inc:['moveout']},
  {id:'laundry',name:'Laundry, wash and fold',price:25,mins:30,per:'load',many:'loads'},
  {id:'dishes',name:'Dishes',price:20,mins:20,inc:['airbnb']},
@@ -66,8 +66,22 @@ const conflicts=({jobs,blocks=[],settings,team=[]},{id,date,start,end,cleaners=[
  if(!settings.days.includes(dow(date)))out.push({text:`You’re normally closed on ${DAYS[dow(date)]}s`});
  if(min(start)<min(settings.open)||min(end)>min(settings.close))out.push({text:`Outside your hours, ${nice(settings.open)} to ${nice(settings.close)}`});
  return out};
-const hoursFor=(settings,service,beds,extras)=>{const x=cleanExtras(service,extras);return(settings.services.find(s=>s.id===service)?.hours||3)+(+beds>=4?1:0)+Math.ceil(EXTRAS.reduce((n,e)=>n+(x[e.id]||0)*e.mins,0)/30)/2};
-const slots=(data,{service,beds,extras,from,count=31},now=Date.now())=>{const s=data.settings,today=local(now).date,soon=local(now+s.leadHours*36e5),dur=Math.min(hoursFor(s,service,beds,extras)*60,min(s.close)-min(s.open)),out={};
+// How long a clean takes one cleaner, in minutes. A standard clean is 2 hours for 1 bed and 1 bath, plus 30 minutes for
+// every extra bedroom or bathroom. The rest is how much longer than that each type takes, in percent. Bek can change these.
+const TIMES={base:120,bed:30,bath:30,sizes:[0,15,30,45,60,80,100],more:{deep:100,moveout:110,construction:150,airbnb:0}};
+const timeList=(T,t)=>{const n=(v,d,hi)=>{const x=Math.round(parseFloat(v));return isFinite(x)&&x>=0?Math.min(hi,x):d};return{base:Math.max(15,n(t?.base,T.base,900)),bed:n(t?.bed,T.bed,300),bath:n(t?.bath,T.bath,300),sizes:T.sizes.map((d,i)=>n(t?.sizes?.[i],d,600)),more:Object.fromEntries(Object.keys(T.more).map(k=>[k,n(t?.more?.[k],T.more[k],500)]))}};
+const work=(settings,{service,beds,baths,size,extras})=>{const T=settings.times||TIMES,x=cleanExtras(service,extras),room=n=>Math.max(1,Math.min(14,+n||1));
+ return Math.round((T.base+T.bed*(Math.ceil(room(beds))-1)+T.bath*(room(baths)-1)+(T.sizes[+size]||0))*(1+(T.more[service]||0)/100))+EXTRAS.reduce((n,e)=>n+(x[e.id]||0)*e.mins,0)};
+// two people aren't quite twice as fast. With no crew picked yet, it's the smallest one that can finish in 8 hours, up to 3
+const PACE=[1,1,1.8,2.5,3.2],crewFor=m=>[1,2,3].find(n=>m/PACE[n]<=480)||3;
+const hoursFor=(settings,job,crew)=>{const m=work(settings,job),n=crew||crewFor(m);return Math.max(.5,Math.ceil(m/(PACE[n]||PACE[4]+(n-4)*.6)/30-.02)/2)};
+const planned=j=>j.start&&j.end?Math.max(0,min(j.end)-min(j.start)):0;
+// jobs today that need Bek: nobody has clocked in 15 minutes after the start, or someone has been there longer than planned
+const alarms=({jobs,shifts,cleaners},now=Date.now())=>{const l=local(now),out=[];for(const j of jobs){if(j.status!=='booked'||j.date!==l.date||!j.start)continue;const crew=(j.cleaners||[]).filter(id=>cleaners.some(c=>c.id===id&&c.active&&c.hash)),late=min(l.time)-min(j.start),made=local(j.created||0),here=shifts.filter(x=>x.job===j.id&&!x.out),plan=planned(j);
+  const over=plan?here.filter(x=>shifts.filter(y=>y.job===j.id&&y.cleaner===x.cleaner).reduce((n,y)=>n+((y.out||now)-y.in),0)>=plan*6e4):[];
+  if(over.length&&j.told?.over!==l.date)out.push({job:j,kind:'over',who:over.map(x=>x.cleaner)});
+  if(crew.length&&late>=15&&late<=180&&j.told?.miss!==l.date+j.start&&!(made.date===l.date&&min(made.time)>min(j.start))&&!shifts.some(x=>x.job===j.id&&x.date===l.date))out.push({job:j,kind:'miss',who:crew})}return out};
+const slots=(data,{service,beds,baths,size,extras,from,count=31},now=Date.now())=>{const s=data.settings,today=local(now).date,soon=local(now+s.leadHours*36e5),dur=Math.min(hoursFor(s,{service,beds,baths,size,extras})*60,min(s.close)-min(s.open)),out={};
  for(let i=0;i<Math.min(count,45);i++){const date=addDays(from,i),day=[];if(date>=today&&date<=addDays(today,s.horizon)&&s.days.includes(dow(date)))for(let m=min(s.open);m+dur<=min(s.close);m+=60){const start=hhmm(m),end=hhmm(m+dur);day.push({start,end,ok:date+start>=soon.date+soon.time&&!conflicts(data,{date,start,end}).some(c=>c.hard)&&!conflicts({...data,blocks:[]},{date,start:hhmm(Math.max(0,m-(s.gap||0))),end:hhmm(Math.min(1439,m+dur+(s.gap||0)))}).some(c=>c.hard)})}out[date]=day}return out};
 
 const publicSettings=s=>({phone:s.phone,owner:s.owner,homes:s.homes,years:s.years,referral:s.referral,policy:s.policy,days:s.days,open:s.open,close:s.close,horizon:s.horizon,pricing:s.sitePrices?s.pricing:null,video:s.video||null});
@@ -89,7 +103,7 @@ const perf=({jobs,reviews,shifts},id,from='',to='9999')=>{const mine=jobs.filter
  return{list,cleans:mine.length,reviews:n,stars:Math.round(stars*10)/10,timed:timed.length,late,lists:lists.length,short,ms:shifts.filter(x=>x.cleaner===id&&x.out&&x.date>=from&&x.date<=to).reduce((t,x)=>t+x.out-x.in,0),good,better,well,work,level:n<3?'early':stars>=4.7?'great':stars>=4.2?'good':'help'}};
 const PUBLIC=['site','avail','book','review','hit','login','setup','status'],READS=['site','avail','state','myjobs','status'];
 const run=async(route,b={},db,ctx)=>{
- const now=ctx.now||Date.now(),today=local(now).date,me=ctx.user,err=(error,more)=>({error,...more}),settings=async()=>{const s={...DEFAULTS,...await db.get('settings','main')};if(!s.hours2&&s.close==='18:00')s.close='21:00';return{...s,pricing:fresh(s.pricing)}};
+ const now=ctx.now||Date.now(),today=local(now).date,me=ctx.user,err=(error,more)=>({error,...more}),settings=async()=>{const s={...DEFAULTS,...await db.get('settings','main')};if(!s.hours2&&s.close==='18:00')s.close='21:00';return{...s,pricing:fresh(s.pricing),times:timeList(TIMES,s.times)}};
  const limit=async(key,max,mins)=>{const k=key.slice(0,120),d=await db.get('limits',k);if(d&&d.until>now){if(d.n>=max)return false;await db.put('limits',k,{...d,n:d.n+1})}else await db.put('limits',k,{n:1,until:now+mins*6e4});return true};
  const range=async(from,to)=>({jobs:await db.list('jobs',{from,to}),blocks:await db.list('blocks',{from,to}),settings:await settings()});
  if(!PUBLIC.includes(route)&&!me)return err('Please sign in.',{code:401});
@@ -103,7 +117,7 @@ const run=async(route,b={},db,ctx)=>{
  if(route==='book'){const s=await settings(),svc=s.services.find(x=>x.id===b.category),phone=str(b.phone,30),email=str(b.email,120),name=(str(b.first_name,60)+' '+str(b.last_name,60)).trim();
   if(!svc)return err('Pick a type of clean.');if(!str(b.first_name))return err('Add your first name.');if(phone.replace(/\D/g,'').length<10&&!/^\S+@\S+\.\S+$/.test(email))return err('Add a phone number or an email so we can reach you.');if(b.policy!==true)return err('Please read and accept the booking policy.');
   let time={date:'',start:'',end:''};
-  if(b.date){if(!isDate(b.date)||!isTime(b.start))return err('Pick a date and time.');const got=slots(await range(b.date,b.date),{service:svc.id,beds:b.bedrooms,extras:b.extras,from:b.date,count:1},now)[b.date].find(x=>x.start===b.start);if(!got?.ok)return err('Sorry, that time isn’t available anymore. Please pick another one.',{code:409,taken:true});time={date:b.date,start:got.start,end:got.end}}
+  if(b.date){if(!isDate(b.date)||!isTime(b.start))return err('Pick a date and time.');const got=slots(await range(b.date,b.date),{service:svc.id,beds:b.bedrooms,baths:b.bathrooms,size:b.size,extras:b.extras,from:b.date,count:1},now)[b.date].find(x=>x.start===b.start);if(!got?.ok)return err('Sorry, that time isn’t available anymore. Please pick another one.',{code:409,taken:true});time={date:b.date,start:got.start,end:got.end}}
   if(!await limit('book'+ctx.ip,8,60))return err('That’s a lot of bookings at once. Please call us instead.');
   if(time.date&&(!str(b.address1,200)||!str(b.city,80)))return err('Add your street address and city so we can find you.');
   const freq=Object.hasOwn(s.pricing.off,b.frequency)?b.frequency:'onetime',extras=cleanExtras(svc.id,b.extras),size=/^[0-6]$/.test(b.size)?String(b.size):'',price=quote(s.pricing,{service:svc.id,beds:b.bedrooms,baths:b.bathrooms,size,freq,extras}).total;
@@ -117,14 +131,14 @@ const run=async(route,b={},db,ctx)=>{
   const who=va?(await db.list('staff')).find(c=>c.login===user&&c.active&&c.hash):b.role==='admin'?await db.get('admins','owner'):(await db.list('cleaners')).find(c=>c.login===user&&c.active&&c.hash);
   if(!await ctx.verify(String(b.pass||''),who?.hash))return err('That login didn’t match. Check it and try again.');await db.del('limits',key.slice(0,120));return{session:va?{role:'va',uid:who.id}:b.role==='admin'?{role:'admin',uid:'owner'}:{role:'team',uid:who.id}}}
 
- // the cleaner app: only their own jobs, never prices, phone numbers or office notes
+ // the cleaner app: only their own jobs, never prices or office notes. The phone number is there until the day of the job is over
  if(me.role==='team'){if(!['myjobs','clockin','clockout','tick','complete','noteSeen','onway'].includes(route))return err('Not allowed.',{code:403});const c=await db.get('cleaners',me.uid);if(!c||!c.active)return err('This login is switched off.',{code:401});
   // where they are with a job today: on the way, arrived, left. Each step also emails the owner
   const way=j=>{const x=j.crew?.[me.uid];return x&&x.day===today?x:null},step=(j,o)=>({...j,crew:{...j.crew,[me.uid]:{...(way(j)||{day:today}),...o}}}),ping=(j,kind,more)=>({_ping:{job:j.id,cleaner:me.uid,kind,at:now,...more}});
   const mine=async()=>(await db.list('jobs',{from:addDays(today,-14),to:addDays(today,45)})).filter(j=>(j.cleaners||[]).includes(me.uid)&&['booked','done'].includes(j.status)),shifts=async()=>(await db.list('shifts')).filter(x=>x.cleaner===me.uid),open=(await shifts()).find(x=>!x.out);
   if(route==='noteSeen'){const x=await db.get('notes',str(b.id,60));if(x?.cleaner===me.uid)await db.put('notes',str(b.id,60),{...x,seen:x.seen||now});return{ok:true}}
   if(route==='myjobs'){const s=await settings(),sh=await shifts();return{from:s.owner,notes:(await db.list('notes')).filter(x=>x.cleaner===me.uid).sort((a,b)=>b.at-a.at).slice(0,6).map(({id,kind,text,bonus,at,seen})=>({id,kind,text,bonus,at,seen:!!seen})),me:{name:c.name,photo:c.photo},today,phone:s.phone,open:open||null,count:sh.length,shifts:sh.filter(x=>x.in>now-31*864e5).map(({id,job,in:i,out})=>({id,job,in:i,out})),
-   jobs:(await mine()).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).map(j=>({id:j.id,date:j.date,start:j.start,end:j.end,status:j.status,service:j.service,serviceName:s.services.find(x=>x.id===j.service)?.name||'Clean',beds:j.beds,baths:j.baths,name:(j.name||'').split(' ')[0],address:j.address,apt:j.apt||'',city:j.city||'',state:j.state||'',zip:j.zip,notes:j.notes,entry:j.entry,access:ACCESS[j.access]||'',way:way(j)?.way||0,checklist:j.checklist}))}}
+   jobs:(await mine()).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).map(j=>({id:j.id,date:j.date,start:j.start,end:j.end,status:j.status,service:j.service,serviceName:s.services.find(x=>x.id===j.service)?.name||'Clean',beds:j.beds,baths:j.baths,name:j.name||'',phone:j.date>=today?j.phone||'':'',plan:planned(j),address:j.address,apt:j.apt||'',city:j.city||'',state:j.state||'',zip:j.zip,notes:j.notes,entry:j.entry,access:ACCESS[j.access]||'',way:way(j)?.way||0,checklist:j.checklist}))}}
   if(route==='clockout'){if(!open)return err('You’re not clocked in.');await db.put('shifts',open.id,{...open,out:now});const j=await db.get('jobs',open.job);if(j)await db.put('jobs',open.job,step(j,{out:now}));return{ok:true,...(j?ping({id:open.job},'left',{ms:now-open.in}):{}),ms:now-open.in,count:(await shifts()).length}}
   const j=(await mine()).find(x=>x.id===b.job);if(!j)return err('That job isn’t on your list anymore.');
   if(route==='onway'){if(j.date!==today)return err('You can tap this on the day of the job.');if(j.status==='done')return err('This job is already complete.');if(open)return err('You’re still clocked in on another job. Clock out there first.');if(way(j))return{ok:true};await db.put('jobs',j.id,step(j,{way:now}));return{ok:true,...ping(j,'way')}}
@@ -183,7 +197,7 @@ const run=async(route,b={},db,ctx)=>{
   const alertEmail=b.alertEmail==null?s.alertEmail:str(b.alertEmail,120);if(alertEmail&&!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(alertEmail))return err('Check the email address for new request alerts.');
   const reviewLink=b.reviewLink==null?s.reviewLink:str(b.reviewLink,300);if(reviewLink&&!/^https:\/\/[^\s<>"]+$/.test(reviewLink))return err('The review link has to start with https://');
   const policy=(b.policy||[]).map(x=>str(x,240)).filter(Boolean).slice(0,15);if(!policy.length)return err('The policy needs at least one line.');
-  await db.put('settings','main',{...s,hours2:true,pricing,sitePrices:b.sitePrices==null?s.sitePrices:b.sitePrices===true,phone:str(b.phone,30),alertEmail,reviewLink,mailAddress:b.mailAddress==null?s.mailAddress:str(b.mailAddress,200),auto:b.auto?Object.fromEntries(Object.keys(DEFAULTS.auto).map(k=>[k,b.auto[k]===true])):s.auto,open:b.open,close:b.close,days,capacity:Math.max(1,Math.min(20,Math.round(+b.capacity)||1)),gap:b.gap==null?s.gap:Math.min(180,Math.round(num(b.gap))),leadHours:Math.min(336,num(b.leadHours)),horizon:Math.max(7,Math.min(365,Math.round(+b.horizon)||60)),homes:str(b.homes,12),years:str(b.years,8),referral:num(b.referral),policy,services:s.services.map(x=>{const n=(b.services||[]).find(y=>y.id===x.id);return n?{...x,hours:Math.max(1,Math.min(10,+n.hours||x.hours)),list:(n.list||x.list).map(t=>str(t,160)).filter(Boolean).slice(0,40)}:x})});return{ok:true}}
+  await db.put('settings','main',{...s,hours2:true,pricing,times:b.times?timeList(s.times,b.times):s.times,sitePrices:b.sitePrices==null?s.sitePrices:b.sitePrices===true,phone:str(b.phone,30),alertEmail,reviewLink,mailAddress:b.mailAddress==null?s.mailAddress:str(b.mailAddress,200),auto:b.auto?Object.fromEntries(Object.keys(DEFAULTS.auto).map(k=>[k,b.auto[k]===true])):s.auto,open:b.open,close:b.close,days,capacity:Math.max(1,Math.min(20,Math.round(+b.capacity)||1)),gap:b.gap==null?s.gap:Math.min(180,Math.round(num(b.gap))),leadHours:Math.min(336,num(b.leadHours)),horizon:Math.max(7,Math.min(365,Math.round(+b.horizon)||60)),homes:str(b.homes,12),years:str(b.years,8),referral:num(b.referral),policy,services:s.services.map(x=>{const n=(b.services||[]).find(y=>y.id===x.id);return n?{...x,hours:Math.max(1,Math.min(10,+n.hours||x.hours)),list:(n.list||x.list).map(t=>str(t,160)).filter(Boolean).slice(0,40)}:x})});return{ok:true}}
  if(route==='password'){const a=await db.get('admins','owner');if(!await limit('pw'+ctx.ip,8,15))return err('Too many tries. Wait 15 minutes.');if(!await ctx.verify(String(b.old||''),a?.hash))return err('Your current password isn’t right.');if(String(b.pass||'').length<10)return err('Use at least 10 characters.');await db.put('admins','owner',{hash:await ctx.hash(b.pass)});for(const x of await db.list('sessions'))if(x.role==='admin'&&x.id!==ctx.session)await db.del('sessions',x.id);return{ok:true}}
  return err('Unknown request.',{code:404})};
-return{TOPICS,perf,clip,priceList,VIDEO,VIDEO_PART,VIDEO_MAX,quote,cleanExtras,tasks,extraName,EXTRAS,SIZES,ACCESS,PRICING,run,seed,conflicts,slots,hoursFor,local,addDays,dow,min,hhmm,nice,DAYS,DEFAULTS,READS,TZ}});
+return{TOPICS,TIMES,timeList,work,crewFor,planned,alarms,perf,clip,priceList,VIDEO,VIDEO_PART,VIDEO_MAX,quote,cleanExtras,tasks,extraName,EXTRAS,SIZES,ACCESS,PRICING,run,seed,conflicts,slots,hoursFor,local,addDays,dow,min,hhmm,nice,DAYS,DEFAULTS,READS,TZ}});
