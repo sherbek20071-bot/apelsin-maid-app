@@ -16,6 +16,10 @@ Emails go out through Resend and texts through Twilio (`lib/notify.js`). Vercel 
 
 Not included: charging cards.
 
+## Texts
+
+Set `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM` (the number, or its `MG…` messaging service) in Vercel. Texts only go to jobs with `sms` ticked. In Twilio, point the number's incoming messages at `https://www.apelsinmaid.com/api/text-in` and calls at `https://www.apelsinmaid.com/api/call-in`: replies are emailed to the owner, and calls ring the business phone.
+
 ## Cleaners, assistants and scorecards
 
 - **Cleaners** shows each cleaner's scorecard by month: `Core.perf` works it out from customer reviews, clock-ins and to-do lists. Notes sent from there appear in the cleaner app.
