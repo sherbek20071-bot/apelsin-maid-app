@@ -133,6 +133,9 @@ const run=async(route,b={},db,ctx)=>{
   const id=b.id||ctx.id();delete j.id;await db.put('jobs',id,j);
   // the customer hears about it when a coming job gets booked, or a booked one moves
   const same=k=>JSON.stringify(old[k]||'')===JSON.stringify(j[k]||''),tell=!j.email?'':j.status==='booked'&&j.date>=today&&(old?.status!=='booked'||!['date','start','address','apt','city','cleaners','price','forCustomer'].every(same))?'booked':j.status==='done'&&old?.status!=='done'&&j.date>=addDays(today,-7)?'review':'';return{ok:true,id,...(tell?{_tell:{id,kind:tell}}:{})}}
+ // the big Job complete button
+ if(route==='finishJob'){const j=await db.get('jobs',str(b.id,60));if(!j)return err('That job was deleted.');if(j.status==='done')return err('This job is already complete.');if(j.status!=='booked')return err('Book this job first.');const email=b.email==null?j.email:str(b.email,120);if(email&&!/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(email))return err('Check the email address.');
+  await db.put('jobs',j.id,{...j,email,price:b.price==null?j.price:num(b.price),paid:b.paid===true,status:'done',doneAt:now});return{ok:true,...(email?{_tell:{id:j.id,kind:'review'}}:{})}}
  const del={delJob:'jobs',delShift:'shifts',delReview:'reviews',delPhoto:'photos',delBlock:'blocks'}[route];
  if(del){const d=await db.get(del,str(b.id,60));if(d&&del==='photos')for(const k of['before','after'])if(d[k]?.startsWith('/api/file'))await db.del('files',d[k].split('id=')[1]);await db.del(del,str(b.id,60));return{ok:true}}
  const image=async(v,old)=>{if(!v)return old||'';const m=/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(v);if(!m)return old||'';if(m[2].length>2e6)throw Object.assign(Error('That photo is too big.'),{show:true});const id=ctx.id()+ctx.id();await db.put('files',id,{type:m[1],b64:m[2]});if(old?.startsWith('/api/file'))await db.del('files',old.split('id=')[1]);return'/api/file?id='+id};
