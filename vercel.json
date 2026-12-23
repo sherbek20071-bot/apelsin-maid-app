@@ -14,6 +14,10 @@
       "destination": "/team.html"
     },
     {
+      "source": "/review",
+      "destination": "/review.html"
+    },
+    {
       "source": "/privacy",
       "destination": "/privacy.html"
     },
