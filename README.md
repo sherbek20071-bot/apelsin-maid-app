@@ -12,4 +12,6 @@ Website, admin (`/admin`) and cleaner app (`/team`) sharing one Postgres databas
 3. Deploy, open `/admin`, set the password, add cleaners under Team.
 4. Before pointing apelsinmaid.com here: keep the old site's other pages reachable (services, areas, guides, terms, privacy), move over existing customers and upcoming bookings, and bring the terms page in line with the booking policy.
 
-Not included: charging cards, automatic emails or texts, and alerts for new bookings.
+Emails go out through Resend and texts through Twilio (`lib/notify.js`). Vercel starts `/api/daily` once a day for reminders and follow-ups. Settings in Vercel: `RESEND_API_KEY`, `CRON_SECRET`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`.
+
+Not included: charging cards.
