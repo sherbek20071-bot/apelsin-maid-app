@@ -18,7 +18,7 @@ Not included: charging cards.
 
 ## Orange Card
 
-The loyalty card at `/card`. Members are in `members`, keyed by email. Stamps are never stored: `Core.cardOf` counts finished jobs with that email since they joined, plus `adjust` for corrections. `Core.CLUB` holds the rewards and `Core.rewardFor` says which one a booking gets. Customers sign in with an emailed code (`cardCode`, `cardIn`).
+The loyalty card at `/card`. Members are in `members`, keyed by email. Stamps are never stored: `Core.cardOf` counts finished jobs with that email since they joined, plus `adjust` for corrections. The rewards are in `settings.club` (starting from `Core.CLUB`), and the last one sets how long the card is; `Core.rewardFor` says which one a booking gets. Customers sign in with an emailed code (`cardCode`, `cardIn`).
 
 ## Texts
 
