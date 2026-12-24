@@ -31,4 +31,6 @@ const home=()=>{const n=D.me.name.split(' ')[0],line=D.line;stage=h('div',{class
   h('section',{class:'pastc'},h('h2',{},D.cleans?`${D.cleans} clean${D.cleans===1?'':'s'} so far`:'Your past cleans'),h('p',{style:'font-weight:600'},D.past.length?'Tap one to walk through it in 3D.':'After your first clean, you can walk through it here in 3D, room by room.'),h('ul',{},D.past.map(c=>h('li',{},h('button',{class:'clean',onclick:()=>tour(c)},h('span',{class:'sub'},day(c.date,{weekday:'short',month:'long',day:'numeric',year:'numeric'})),h('span',{class:'fun'},c.service),h('span',{style:'font-weight:600'},[...c.rooms.map(r=>r.name),...c.extras].join(', ')),h('span',{class:'go'},'Walk through it')))))));showCard()};
 const start=async()=>{const[r,w]=await Promise.all([call('card'),API('site')]);D=null;club=w.settings?.club||Core.CLUB;if(r.code===401)return door();if(r.error){root.replaceChildren(h('main',{class:'cpage'},top(false),h('p',{class:'warn'},r.error),h('button',{class:'btn',style:'margin-top:14px',onclick:start},'Try again')));return}if(r.join)return hello(r);D=r;remember(r.me);home()};
 start();
+// back on this page: get the newest stamps and rewards, unless they're walking through a clean
+let at=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D&&stage?.isConnected&&Date.now()-at>4000){at=Date.now();start()}});
 }
