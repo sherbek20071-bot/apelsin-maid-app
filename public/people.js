@@ -43,6 +43,6 @@ $('#r-stars').innerHTML=[5,4,3,2,1].map(n=>`<label><input type="radio" id="r-s${
 const rf=$('#f-review'),rm=$('.msg',rf);$('#r-open').onclick=()=>{rm.textContent='';$('#dlg-review').showModal()};
 rf.onsubmit=async e=>{e.preventDefault();const b=$('[type=submit]',rf);if(b.disabled)return;b.disabled=true;const r=await API('review',{name:$('#r-name').value,place:$('#r-place').value,text:$('#r-text').value,stars:rf.elements.stars.value});b.disabled=false;rm.textContent=r.error||'Thank you! We read every one before it goes up.';if(!r.error)rf.reset()};
 // light up the menu for the part you're looking at
-const links=[...document.querySelectorAll('header nav a')],marks=links.map(a=>$(a.hash));
+const links=[...document.querySelectorAll('header nav a[href^="#"]')],marks=links.map(a=>$(a.hash));
 const mark=()=>{let k=-1;if(!window.BOOK?.open)marks.forEach((m,i)=>{if(m.getBoundingClientRect().top<innerHeight*.45)k=i});links.forEach((a,i)=>{a.classList.toggle('on',i===k);i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};addEventListener('scroll',mark,{passive:true});addEventListener('hashchange',()=>setTimeout(mark));mark();
 }

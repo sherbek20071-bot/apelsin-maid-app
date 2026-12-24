@@ -14,6 +14,10 @@
       "destination": "/team.html"
     },
     {
+      "source": "/card",
+      "destination": "/card.html"
+    },
+    {
       "source": "/review",
       "destination": "/review.html"
     },
@@ -47,6 +51,24 @@
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
         },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/card",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/card.html",
+      "headers": [
         {
           "key": "X-Frame-Options",
           "value": "DENY"

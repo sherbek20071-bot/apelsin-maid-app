@@ -16,6 +16,10 @@ Emails go out through Resend and texts through Twilio (`lib/notify.js`). Vercel 
 
 Not included: charging cards.
 
+## Orange Card
+
+The loyalty card at `/card`. Members are in `members`, keyed by email. Stamps are never stored: `Core.cardOf` counts finished jobs with that email since they joined, plus `adjust` for corrections. `Core.CLUB` holds the rewards and `Core.rewardFor` says which one a booking gets. Customers sign in with an emailed code (`cardCode`, `cardIn`).
+
 ## Texts
 
 Set `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM` (the number, or its `MG…` messaging service) in Vercel. Texts only go to jobs with `sms` ticked. In Twilio, point the number's incoming messages at `https://www.apelsinmaid.com/api/text-in` and calls at `https://www.apelsinmaid.com/api/call-in`: replies are emailed to the owner, and calls ring the business phone.

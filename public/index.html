@@ -264,12 +264,15 @@ footer small{font-size:15px;color:#cfe6d8}
 @media(max-width:900px){.job .room b{font-size:12.5px;padding:3px 6px;border-radius:7px}.job .room b:first-of-type{left:3px}.job .room b:last-of-type{right:3px}.score .stars{height:64px;width:min(220px,48vw);margin-bottom:8px}.score strong{line-height:1}}
 .booking header nav a.on{border-color:transparent;text-decoration:none}
 footer small a{color:inherit;margin-left:10px}
+.clubrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 60px;align-items:center}.ocw{perspective:1100px;padding:20px 0}.oc{position:relative;max-width:470px;aspect-ratio:1.59;margin:auto;border-radius:26px;background:var(--green);border:5px solid var(--orange);color:var(--amber);padding:6% 6% 5%;display:grid;align-content:space-between;transform-style:preserve-3d;box-shadow:0 26px 40px -14px #03381b66;animation:turn 5s ease-in-out infinite alternate}.oc>b{font:400 clamp(24px,3vw,36px)/1 "Bagel Fat One",Figtree;transform:translateZ(30px)}.oc>div{display:grid;grid-template-columns:repeat(5,1fr);gap:9px 12px;transform-style:preserve-3d}.oc i{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:400 clamp(12px,1.5vw,18px)/1 "Bagel Fat One",Figtree;text-align:center;border:2px dashed #ffffff80;color:#fff}.oc .r{background:var(--amber);color:var(--green);border:0}.oc .s{border:5px solid #ff6b00;background:repeating-conic-gradient(#ffb02e 0 38deg,#fff3dc 38deg 45deg);transform:translateZ(26px);box-shadow:0 8px 12px #0005}
+.oncard h1{display:none}@media(max-width:800px){.oncard .see{display:none!important}}#book .ocw{padding:4px 12px 26px}#book .oc{max-width:380px}.perk3{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.perk3 li{background:#fff;border-radius:14px;padding:12px 8px;text-align:center;font-weight:800;font-size:20px}.perk3 b{display:block;font-size:15px;font-weight:600}.cardpick{display:grid;gap:10px}.cardpick .btn{width:100%;min-height:56px;font-size:18px}#b-cardnote{background:#ffe3c4;border-radius:12px;padding:10px 14px;font-weight:700}
+@media(max-width:800px){.clubrow{grid-template-columns:minmax(0,1fr)}}@media(max-width:379px){header nav a[href="#team"]{display:none}}
 </style>
 </head>
 <body>
 <header><div class="in">
  <a href="#top" aria-label="Apelsin Maid home"><img src="logo.png" width="760" height="269" alt="Apelsin Maid Cleaning Services"></a>
- <nav aria-label="Main"><a href="#services">Services</a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#team">Team</a><a href="#about">About</a></nav>
+ <nav aria-label="Main"><a href="#services">Services</a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#team">Team</a><a href="#about">About</a><a href="/card">My card</a></nav>
  <a class="btn" href="#book">Get a free quote</a>
 </div></header>
 
@@ -291,6 +294,11 @@ footer small a{color:inherit;margin-left:10px}
  <div><div class="big" data-n="1,000+"></div><p>homes cleaned</p></div>
  <div><div class="big" data-n="2+"></div><p>years in business</p></div>
  <div><div class="big" data-n="$25"></div><p>off for a friend you send our way</p></div>
+</div></section>
+
+<section class="band" id="card"><div class="in clubrow">
+ <div class="ocw" aria-hidden="true"><div class="oc"><b>Orange Card</b><div class="oc-dots"></div></div></div>
+ <div><h2>Your 10th clean is on us</h2><p class="lead">Get the free Orange Card and earn a stamp for every clean. Your 3rd clean is 20% off, your 6th is 40% off and your 10th is free.</p><a class="btn" href="/card">Get my card</a></div>
 </div></section>
 
 <section class="band" id="work"><div class="in"><h2>Our work</h2>
@@ -351,7 +359,7 @@ footer small a{color:inherit;margin-left:10px}
   <details><summary>Is the quote the real price?</summary><p>Yes. Bek quotes your home himself from the details you send, and that’s the price. If the home’s condition is far beyond what was quoted, we talk to you first. Never a surprise charge.</p></details>
   <details><summary>When is my card charged?</summary><p>After the appointment is completed, never before. Tips are welcome but never expected, and 100% of any tip goes to your cleaner.</p></details>
   <details><summary>My first clean: standard or deep?</summary><p>If your home’s had professional cleaning in the last couple of months, standard is fine. If it’s been a while, or never, book the deep clean first. It resets the home, and standard visits keep it there.</p></details>
-  <details><summary>What if I need to reschedule?</summary><p>Log in and move the booking yourself, or text us. No fee with reasonable notice.</p></details>
+  <details><summary>What if I need to reschedule?</summary><p>Call or text us. It’s free up to 24 hours before your clean.</p></details>
  </div></div>
 </div></section>
 <section id="book" aria-label="Get a free quote"><div class="in">
@@ -370,9 +378,16 @@ footer small a{color:inherit;margin-left:10px}
    <fieldset hidden><legend tabindex="-1">Will anyone be home?</legend><div class="opts" id="b-access"></div>
     <label id="b-entry-l" style="margin-top:18px" hidden>Where’s the key, or what’s the code? (optional)<input id="b-entry" name="entry" autocomplete="off" placeholder="Only your cleaner and Bek see this"></label>
     <label style="margin-top:18px">Notes for us (optional)<textarea id="b-notes" name="notes" rows="3" placeholder="Pets, alarm, problem areas, where to park"></textarea></label><p class="msg" role="alert"></p></fieldset>
+   <fieldset hidden><legend tabindex="-1">Want your 10th clean free?</legend>
+    <div class="ocw" aria-hidden="true"><div class="oc"><b>Orange Card</b><div class="oc-dots"></div></div></div>
+    <p style="margin-bottom:12px">Get our free Orange Card. You earn a stamp for every clean:</p>
+    <ul class="perk3"><li><b>3rd clean</b>20% off</li><li><b>6th clean</b>40% off</li><li><b>10th clean</b>Free</li></ul>
+    <p style="margin:14px 0 18px">You also get your own login, where you can see your stamps, our deals and your past cleans. <a href="/terms#card" target="_blank" rel="noopener">Card rules</a></p>
+    <div class="cardpick"><button class="btn" type="button" id="b-card-yes">Yes, give me my card</button><button class="btn deep" type="button" id="b-card-no">No thanks</button></div><p class="msg" role="alert"></p></fieldset>
    <fieldset hidden><legend tabindex="-1">How do we reach you?</legend>
     <div class="two"><label>First name<input id="b-first" name="first_name" autocomplete="given-name"></label><label>Last name (optional)<input id="b-last" name="last_name" autocomplete="family-name"></label>
     <label>Phone (fastest)<input id="b-phone" name="phone" type="tel" autocomplete="tel"></label><label>Email<input id="b-email" name="email" type="email" autocomplete="email"></label></div>
+    <p id="b-cardnote" hidden>We’ll send your Orange Card to this email.</p>
     <label><span>Street address<span class="maybe"> (optional)</span></span><input id="b-addr" name="address1" autocomplete="address-line1" placeholder="123 Main St"></label>
     <div class="two"><label>Apt or unit (optional)<input id="b-apt" name="apt" autocomplete="address-line2"></label><label>City<input id="b-city" name="city" autocomplete="address-level2"></label>
     <label>State<select id="b-state" name="state" autocomplete="address-level1"><option value="OH">Ohio</option><option value="KY">Kentucky</option><option value="IN">Indiana</option></select></label><label>Zip code<input id="b-zip2" inputmode="numeric" autocomplete="postal-code" maxlength="5"></label></div>
@@ -383,6 +398,7 @@ footer small a{color:inherit;margin-left:10px}
   <div id="b-done" hidden><p id="b-demo">This is the preview, so nothing was sent. On the real site this goes straight to your admin.</p>
    <h2 tabindex="-1">It’s alive, <span id="b-who"></span>!</h2>
    <p id="b-time" class="held" hidden></p><p>Your house is this close to feeling like home again. <span id="b-said"></span> You’ll hear back on <b id="b-reach"></b>.</p>
+   <p id="b-club" hidden>Your Orange Card is ready too. We emailed it to you. <a href="/card" style="font-weight:800">See my card</a></p>
    <p>In a hurry? Call or text <a class="tel" href="tel:+15136439777">(513) 643-9777</a></p>
    <div class="row"><button class="btn" id="b-again" type="button">More fireworks</button><a href="#top" style="padding:12px 4px;font-weight:700">Back to the site</a></div></div>
  </div>
@@ -403,6 +419,7 @@ footer small a{color:inherit;margin-left:10px}
 <footer><div class="in"><img src="logo-light.png" width="760" height="269" alt="Apelsin Maid Cleaning Services"><small>© 2026 Apelsin Maid, Cincinnati, OH. <span id="open-hours">Open 8 AM to 9 PM.</span> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a></small><div class="icons" id="icons"></div></div></footer>
 </div>
 
+<script>for(const e of document.querySelectorAll('.oc-dots'))e.innerHTML=[...Array(10)].map((_,i)=>`<i class="${i<2?'s':[2,5,9].includes(i)?'r':''}">${i<2?'':{2:'20%<br>off',5:'40%<br>off',9:'Free'}[i]||i+1}</i>`).join('')</script>
 <script>
 {
 const services=[["standard","Standard","The clean that keeps a home liveable. Weekly, every other week, monthly, or just once when you need the place back. Most homes take two to four hours.",[["Every room",["Dusted top to bottom, sills and ledges too","Floors vacuumed and mopped","Mirrors and glass wiped","Bins emptied and relined"]],["Kitchen",["Counters and backsplash degreased","Sink scrubbed and polished","Stovetop and burners cleaned","Appliance and cabinet fronts wiped"]],["Bathrooms",["Toilet cleaned inside and out","Shower and tub scrubbed","Hard-water buildup off faucets","Mirrors streak-free"]]]],["deep","Deep clean","For when a normal clean won’t cut it. Baseboards, door frames, behind the furniture, and the grout that’s gone gray. The right first booking if it’s been a while.",[["Detail work",["Baseboards and trim wiped by hand","Doors, frames and handles","Light switches and outlet plates","Vents and high ledges"]],["Kitchen extras",["Inside the microwave","Grease film on cabinet tops","Behind and beside appliances","Backsplash grout scrubbed"]],["Bathrooms in depth",["Grout scrubbed line by line","Limescale removed","Shower door tracks and seals","Behind the toilet base"]]]],["moving","Move in or out","Get the place ready for the walkthrough, or start fresh in your new one. We clean inside everything, including wherever Greg is hiding.",[["Kitchen",["Inside all cabinets and drawers","Inside the oven and racks","Inside the fridge and freezer","Inside the dishwasher"]],["Throughout",["All baseboards wiped by hand","Interior windows and sills","Inside closets and shelving","Every door and frame"]],["Bathrooms",["Full descale of every fixture","Inside cabinets and vanities","Tiles and grout","Extractor fans"]]]],["construction","Construction","From building site to handover. Drywall dust hangs in the air for hours, so we work top down with sealed HEPA equipment, then do a second pass once it settles.",[["Dust removal",["Ceilings, walls and every ledge","Vents, ducts and returns","Light fixtures and fans","Full HEPA vacuum"]],["Finish work",["Protective film and stickers off","Paint specks and adhesive removed","Windows, tracks and frames","Hardware polished"]],["Final pass",["Debris and offcuts cleared","Grout haze removed","Floors vacuumed, then damp-cleaned","Walkthrough with you at the end"]]]],["airbnb","Airbnb turnover","Guest out, guest in, nothing missed. Checkout at 11, check-in at 4, and that window is the whole job. If anything’s broken, you hear it from us first, with a photo.",[["Bedrooms",["Linens stripped and changed","Beds made to match your listing","Under beds and behind doors checked","Wardrobes cleared of leftovers"]],["Bathrooms",["Full clean and descale","Fresh towels staged","Amenities restocked","Mirrors and glass streak-free"]],["Kitchen and living",["Fridge cleared of guest leftovers","Dishes done and put away","Floors vacuumed and mopped","Photo check before we lock up"]]]]];
