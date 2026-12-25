@@ -22,7 +22,7 @@ The loyalty card at `/card`. Members are in `members`, keyed by email. Stamps ar
 
 ## Texts
 
-Set `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM` (the number, or its `MG…` messaging service) in Vercel. Texts only go to jobs with `sms` ticked. In Twilio, point the number's incoming messages at `https://www.apelsinmaid.com/api/text-in` and calls at `https://www.apelsinmaid.com/api/call-in`: replies are emailed to the owner, and calls ring the cell phone in Settings first, then the ElevenLabs AI (`TWILIO_AUTH_TOKEN` alone is enough for calls).
+Set `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM` (the number, or its `MG…` messaging service) in Vercel. Texts only go to jobs with `sms` ticked. In Twilio, point the number's incoming messages at `https://www.apelsinmaid.com/api/text-in` and calls at `https://www.apelsinmaid.com/api/call-in`: replies are emailed to the owner, and calls ring the cell phone in Settings first, then the ElevenLabs AI (`TWILIO_AUTH_TOKEN` alone is enough for calls). The AI sends what callers told it to `/api/call-lead` with `CALL_KEY`.
 
 ## Cleaners, assistants and scorecards
 
