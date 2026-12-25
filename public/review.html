@@ -6,7 +6,7 @@
 <div id="more" hidden><fieldset><legend>What did we do well?</legend><div class="chips" data-k="good"></div></fieldset><fieldset><legend>What could be better?</legend><div class="chips" data-k="better"></div></fieldset></div><label class="l" for="t">Tell us about it</label><textarea id="t" maxlength="1200" placeholder="What did you like? What could be better?"></textarea>
 <label class="c"><input type="checkbox" id="o"><span>You can show my review on the Apelsin Maid website with my first name and last initial.</span></label>
 <button>Send my review</button><p role="alert" id="m"></p></form>
-<div id="thanks" tabindex="-1" hidden><h1>Thank you!</h1><p>Bek got your review.</p><p>Did we miss a spot? Tell us within 24 hours of your clean and we’ll re-clean it free. Call or text <a href="tel:5136439777">(513) 643-9777</a>.</p></div></main>
+<div id="thanks" tabindex="-1" hidden><h1>Thank you!</h1><p>Bek got your review.</p><p>Did we miss a spot? Tell us within 24 hours of your clean and we’ll re-clean it free. Call or text <a href="tel:5136134780">(513) 613-4780</a>.</p></div></main>
 <script src="/core.js"></script><script>const $=q=>document.querySelector(q),p=new URLSearchParams(location.search);
 $('.stars').onchange=()=>{$('#m').textContent='';$('#more').hidden=false};
 for(const c of document.querySelectorAll('.chips'))for(const[k,t]of Object.entries(Core.TOPICS)){const l=document.createElement('label'),i=document.createElement('input'),s=document.createElement('span');i.type='checkbox';i.value=k;i.name=c.dataset.k;s.textContent=t;l.append(i,s);c.append(l);i.onchange=()=>{if(i.checked)for(const o of document.querySelectorAll(`.chips input[value=${k}]`))if(o!==i)o.checked=false}}
