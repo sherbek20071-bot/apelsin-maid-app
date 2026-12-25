@@ -112,7 +112,7 @@ header .btn{min-height:46px;padding:8px 20px;white-space:nowrap}
 @keyframes turn{from{transform:rotateY(-24deg) rotateX(7deg)}to{transform:rotateY(24deg) rotateX(-5deg)}}
 #proof,#work{overflow-x:clip}header nav a{white-space:nowrap}@media(max-width:380px){header nav{font-size:14px!important;gap:0!important}}
 .next .btn{font-family:Figtree,sans-serif;letter-spacing:0}
-.brag{font-weight:800;margin-top:-12px!important}
+.brag:not(.ok),#got:not(.ok){visibility:hidden}.brag{font-weight:800;margin-top:-12px!important}
 
 #team{background:var(--mint)}
 .badges{display:flex;flex-wrap:wrap;gap:0 clamp(24px,4vw,56px);margin-top:12px}
@@ -345,7 +345,7 @@ footer small a{color:inherit;margin-left:10px}
  <div><h2>Apelsin means orange</h2>
  <p>It’s the word for orange back home. The name stuck, and the promise underneath it, no mess and no stress, became the whole business plan.</p>
  <p>We looked at how cleaning gets sold in Cincinnati and mostly saw the same thing: a form, a callback, a quote that depends on who picks up. So we run it the other way round. Bek reads your request and quotes your home himself.</p>
- <p>We’re locally run, not a franchise. Call and you get someone who can actually fix your problem. That’s how we got past 1,000 homes in 2+ years.</p></div>
+ <p>We’re locally run, not a franchise. Call and you get someone who can actually fix your problem. <span id="got">That’s how we got past 1,000 homes in 2+ years.</span></p></div>
 </div></section>
 
 <section class="band dark"><div class="in promise">
