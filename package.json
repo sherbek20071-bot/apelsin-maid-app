@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "node dev.js",
-    "test": "node test.js"
+    "test": "node test.js && node test-pay.js"
   },
   "dependencies": {
     "pg": "^8.13.0",
